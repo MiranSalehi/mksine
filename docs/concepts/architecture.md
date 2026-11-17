@@ -73,8 +73,7 @@ The package depends on Laravel and Filament 4 or 5. Plugins depend on the packag
 When a request hits the application:
 
 1. Laravel boots its service providers, including `MksineServiceProvider`.
-2. The provider:
-   - Loads `config/mksine.php` and merges it.
+2. The provider loads `config/mksine.php`, views, translations, `routes/web.php`, commands and publish tags, then runs the small providers in `src/Providers/` in a fixed order (`MksineServiceProvider::REGISTER_ORDER` and `BOOT_ORDER`): Core, Localization, Routes, AdminPanel, Content, Theme, Plugin (plugins, then the active theme's `theme.php`), Hook, ErrorPages. They are driven by `MksineServiceProvider`, not registered with Laravel on their own. Together they:
    - Optionally syncs `auth.providers.users.model` and `filament-shield.auth_provider_model` from `mksine.user_model`.
    - Registers manager singletons (`HookManager`, `FormHookManager`, `TableHookManager`, `ResourceHookManager`, `PageHookManager`, `MenuLocationManager`, `MenuItemSourceManager`, `SettingsTabManager`, `ComponentRegistry`, `ThemeManager`).
    - Registers core menu item sources, page builder blocks, theme Blade directives, model policies.

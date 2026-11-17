@@ -181,7 +181,7 @@ class MksinePlugin implements Plugin
     /**
      * Iterate over active plugins and register their compiled assets with Filament.
      * Each plugin is responsible for its own CSS/JS build (self-contained).
-     * Called from MksineServiceProvider::packageBooted() so assets are available for filament:assets.
+     * Called from {@see \Miran\Mksine\Providers\AdminPanelServiceProvider::boot()} so assets are available for filament:assets.
      *
      * **Global CSS hazard:** these stylesheets load on every panel page. A full Tailwind bundle
      * that includes Preflight (`@import "tailwindcss"`) will reset/base-overrides and break

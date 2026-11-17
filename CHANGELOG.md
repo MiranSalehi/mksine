@@ -6,7 +6,9 @@ See [`docs/meta/upgrade-guide.md`](docs/meta/upgrade-guide.md) for migration not
 
 ## Unreleased
 
-- (none)
+### Changed
+
+- **`MksineServiceProvider` is split into nine small providers** under `src/Providers/` (Core, Localization, Routes, AdminPanel, Content, Theme, Plugin, Hook, ErrorPages), down from 1,751 lines to about 350. `MksineServiceProvider` still is the only provider Laravel discovers: it runs the others' `register()` and `boot()` in the previous order, so routes, bindings, view and translation namespaces, assets, listeners, policies, commands and publish tags are unchanged (checked by comparing the booted app before and after). Hosts need no change; `vendor:publish --provider=Miran\Mksine\MksineServiceProvider` works as before.
 
 ## 1.26.0 - 2026-11-17
 
