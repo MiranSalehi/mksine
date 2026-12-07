@@ -11,6 +11,7 @@ use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
+use Livewire\Attributes\Locked;
 use Livewire\Attributes\On;
 use Livewire\Component;
 use Livewire\WithFileUploads;
@@ -33,6 +34,12 @@ class MediaPickerModal extends Component
 
     public bool $multiple = false;
 
+    /**
+     * Only {@see open()} sets this, after normalising it; the browser cannot write it directly.
+     *
+     * @var list<string>
+     */
+    #[Locked]
     public array $acceptedFileTypes = ['image/*'];
 
     public array $selectedIds = [];
@@ -99,7 +106,7 @@ class MediaPickerModal extends Component
 
         $this->statePath = $statePath;
         $this->multiple = $multiple;
-        $this->acceptedFileTypes = $acceptedFileTypes;
+        $this->acceptedFileTypes = $this->normalizeAcceptedFileTypes($acceptedFileTypes);
         $this->selectedIds = $currentSelection;
         $this->search = '';
         $this->typeFilter = '';
@@ -107,6 +114,24 @@ class MediaPickerModal extends Component
         $this->detailMediaId = $currentSelection !== [] ? (int) $currentSelection[0] : null;
         $this->resetPage();
         $this->isOpen = true;
+    }
+
+    /**
+     * Keep only non-empty string patterns from the browser. An explicit empty list still
+     * means "any type"; a list whose entries were all invalid falls back to images.
+     *
+     * @param  array<array-key, mixed>  $acceptedFileTypes
+     * @return list<string>
+     */
+    protected function normalizeAcceptedFileTypes(array $acceptedFileTypes): array
+    {
+        if ($acceptedFileTypes === []) {
+            return [];
+        }
+
+        $normalized = MediaMime::normalizePatterns($acceptedFileTypes);
+
+        return $normalized !== [] ? $normalized : ['image/*'];
     }
 
     public function close(): void
@@ -175,7 +200,7 @@ class MediaPickerModal extends Component
 
         $this->validate([
             'uploadedFiles' => ['required', 'array'],
-            'uploadedFiles.*' => ['required', 'file', 'max:'.UploadLimits::mediaMaxKb()],
+            'uploadedFiles.*' => ['required', 'file', 'max:' . UploadLimits::mediaMaxKb()],
         ]);
 
         if ($uploadable === []) {
@@ -299,7 +324,7 @@ class MediaPickerModal extends Component
         $query->where(function (Builder $inner) use ($accepted): void {
             foreach ($accepted as $pattern) {
                 if (str_ends_with($pattern, '/*')) {
-                    $inner->orWhere('mime_type', 'like', substr($pattern, 0, -1).'%');
+                    $inner->orWhere('mime_type', 'like', substr($pattern, 0, -1) . '%');
 
                     continue;
                 }

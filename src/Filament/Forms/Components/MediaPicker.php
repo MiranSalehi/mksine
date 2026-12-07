@@ -9,6 +9,7 @@ use Filament\Forms\Components\Field;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Validation\ValidationException;
 use Miran\Mksine\Models\Media;
 use Miran\Mksine\Models\MediaAttachment;
 use Miran\Mksine\Support\Logging\MksineLog;
@@ -87,7 +88,7 @@ class MediaPicker extends Field
     /**
      * Perform validation on the media picker state.
      *
-     * @throws \Illuminate\Validation\ValidationException
+     * @throws ValidationException
      */
     protected function performValidation($state): void
     {
@@ -143,11 +144,11 @@ class MediaPicker extends Field
     /**
      * Throw a validation error.
      *
-     * @throws \Illuminate\Validation\ValidationException
+     * @throws ValidationException
      */
     protected function throwValidationError(string $message): void
     {
-        throw \Illuminate\Validation\ValidationException::withMessages([
+        throw ValidationException::withMessages([
             $this->getStatePath() => $message,
         ]);
     }
@@ -237,9 +238,15 @@ class MediaPicker extends Field
         return $this->evaluate($this->collection);
     }
 
+    /**
+     * The list is sent to the browser as JSON, so it must be a plain list of strings: a keyed
+     * map would arrive as a JS object and a number would reach the picker as a number.
+     *
+     * @return list<string>
+     */
     public function getAcceptedFileTypes(): array
     {
-        return (array) $this->evaluate($this->acceptedFileTypes);
+        return MediaMime::normalizePatterns((array) $this->evaluate($this->acceptedFileTypes));
     }
 
     public function isReorderable(): bool
