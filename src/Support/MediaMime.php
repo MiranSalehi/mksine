@@ -17,6 +17,37 @@ final class MediaMime
         ));
     }
 
+    /**
+     * Reduce accepted-type input to a plain list of non-empty MIME patterns.
+     *
+     * Accepted types reach the picker from field configuration and from the browser, so
+     * a number, a nested array or a keyed map must not travel further than this.
+     *
+     * @return list<string>
+     */
+    public static function normalizePatterns(mixed $patterns): array
+    {
+        if (! is_array($patterns)) {
+            return [];
+        }
+
+        $normalized = [];
+
+        foreach ($patterns as $pattern) {
+            if (! is_string($pattern)) {
+                continue;
+            }
+
+            $pattern = trim($pattern);
+
+            if ($pattern !== '') {
+                $normalized[] = $pattern;
+            }
+        }
+
+        return $normalized;
+    }
+
     public static function isAllowed(?string $mime): bool
     {
         return self::matches($mime, self::allowedTypes());
@@ -40,6 +71,10 @@ final class MediaMime
         }
 
         foreach ($patterns as $pattern) {
+            if (! is_string($pattern)) {
+                continue;
+            }
+
             if ($pattern === $mime) {
                 return true;
             }
@@ -92,10 +127,14 @@ final class MediaMime
             return true;
         }
 
-        $familyPrefix = rtrim($familyPrefix, '/').'/';
+        $familyPrefix = rtrim($familyPrefix, '/') . '/';
 
         foreach ($acceptedFileTypes as $pattern) {
-            if ($pattern === $familyPrefix.'*' || str_starts_with($pattern, $familyPrefix)) {
+            if (! is_string($pattern)) {
+                continue;
+            }
+
+            if ($pattern === $familyPrefix . '*' || str_starts_with($pattern, $familyPrefix)) {
                 return true;
             }
         }

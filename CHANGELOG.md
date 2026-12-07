@@ -6,7 +6,9 @@ See [`docs/meta/upgrade-guide.md`](docs/meta/upgrade-guide.md) for migration not
 
 ## Unreleased
 
-- (none)
+### Fixed
+
+- **Media picker no longer crashes on a non-string accepted type.** `MediaPickerModal::open()` keeps only non-empty string types from the browser (a list with nothing usable falls back to `image/*`; an explicit empty list still means any type), and `acceptedFileTypes` is now `#[Locked]` so the browser cannot write it directly. `MediaMime::matches()` and `acceptsFamily()` skip non-string patterns instead of throwing `TypeError: str_starts_with(): Argument #1 ($haystack) must be of type string, int given`. `MediaPicker::getAcceptedFileTypes()` now returns a plain list of strings, so a keyed map or a number in `->acceptedFileTypes()` no longer reaches the browser as a JS object or a number. New helper: `MediaMime::normalizePatterns()`.
 
 ## 1.26.0 - 2026-11-17
 
