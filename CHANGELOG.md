@@ -8,6 +8,13 @@ See [`docs/meta/upgrade-guide.md`](docs/meta/upgrade-guide.md) for migration not
 
 - (none)
 
+## 1.26.2 - 2026-12-18
+
+### Fixed
+
+- **Floating labels follow the dark mode.** On a dark page the label of a filled or focused field sat on a white strip with dark text: the light rule outweighed the dark one, which lacked the light rule's `:not(:has(...))` part. The dark colours (`--gray-900` strip, `--gray-300` text, `--primary-400` on focus) now sit inside the light rule as `&:where(html.dark *)`, so both share one selector. The light look is unchanged.
+- **Underline fields keep their error line on a dark page while focused.** The dark focus line (`--primary-500`) outweighed the `--danger-600` error line; it now skips `.fi-invalid`, as the light rule already lost to it.
+
 ## 1.26.1 - 2026-12-07
 
 ### Fixed

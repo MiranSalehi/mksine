@@ -178,7 +178,8 @@ html[data-field='underline'] .fi-input-wrp:not(.fi-disabled):focus-within {
     box-shadow: inset 0 -2px 0 var(--primary-600);
 }
 
-html.dark[data-field='underline'] .fi-input-wrp:not(.fi-disabled):focus-within {
+/* :not(.fi-invalid) keeps the error line below on a dark page too (this rule outweighs it otherwise) */
+html.dark[data-field='underline'] .fi-input-wrp:not(.fi-disabled):not(.fi-invalid):focus-within {
     box-shadow: inset 0 -2px 0 var(--primary-500);
 }
 
@@ -238,21 +239,22 @@ html[data-field='floating'] .fi-fo-field:has(> .fi-fo-field-content-col .fi-fo-t
     &:focus-within .fi-fo-field-label-content {
         color: var(--primary-600);
     }
-}
 
-html.dark[data-field='floating'] .fi-fo-field:has(> .fi-fo-field-content-col .fi-fo-text-input) {
-    &:focus-within > .fi-fo-field-label-col,
-    &[data-mks-filled] > .fi-fo-field-label-col {
-        background-color: var(--gray-900);
-    }
+    /* Dark page: the same selector (:where adds no weight), written after the light rules so it wins */
+    &:where(html.dark *) {
+        &:focus-within > .fi-fo-field-label-col,
+        &[data-mks-filled] > .fi-fo-field-label-col {
+            background-color: var(--gray-900);
+        }
 
-    &:focus-within .fi-fo-field-label-content,
-    &[data-mks-filled] .fi-fo-field-label-content {
-        color: var(--gray-300);
-    }
+        &:focus-within .fi-fo-field-label-content,
+        &[data-mks-filled] .fi-fo-field-label-content {
+            color: var(--gray-300);
+        }
 
-    &:focus-within .fi-fo-field-label-content {
-        color: var(--primary-400);
+        &:focus-within .fi-fo-field-label-content {
+            color: var(--primary-400);
+        }
     }
 }
 

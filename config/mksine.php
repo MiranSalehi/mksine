@@ -22,7 +22,7 @@ return [
     | This is used for compatibility checks and migrations.
     |
     */
-    'version' => '1.26.1',
+    'version' => '1.26.2',
 
     /*
     |--------------------------------------------------------------------------
