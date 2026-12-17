@@ -87,9 +87,9 @@ test('prints use the company colour, never a person\'s own look', function (): v
     $shades = ColorScale::palette('#047857')->shades;
     $css = app(PrintColors::class)->css();
 
-    expect($css)->toContain('--mks-print-title:' . $shades[800] . ';')
-        ->toContain('--mks-print-rule:' . $shades[700] . ';')
-        ->toContain('--mks-print-head-bg:' . $shades[50] . ';')
+    expect($css)->toContain('--mks-print-title:'.$shades[800].';')
+        ->toContain('--mks-print-rule:'.$shades[700].';')
+        ->toContain('--mks-print-head-bg:'.$shades[50].';')
         ->toContain('print-color-adjust:exact')
         ->not->toContain(ColorScale::palette('#a21caf')->shades[800]);
 
@@ -123,4 +123,20 @@ test('the company page switches print without colour', function (): void {
     expect(Setting::query()->where('key', PrintColors::MONOCHROME_KEY)->value('value'))->toBe('1');
 
     Livewire::test(SettingsAppearancePage::class)->assertSet('printMonochrome', true);
+});
+
+test('dark floating labels use the full light selector, so they outweigh the light colours', function (): void {
+    $css = (string) file_get_contents(dirname(__DIR__, 3).'/resources/dist/mksine.css');
+    $lightField = 'html[data-field=floating] .fi-fo-field:has(>.fi-fo-field-content-col .fi-fo-text-input):not(:has(.fi-input-wrp-prefix-has-content,input.fi-input[placeholder],>.fi-fo-field-label-col .fi-fo-field-label-ctn>:not(.fi-fo-field-label)))';
+
+    expect($css)->not->toContain('html.dark[data-field=floating] .fi-fo-field')
+        ->toContain($lightField.':where(html.dark *)[data-mks-filled]>.fi-fo-field-label-col{background-color:var(--gray-900)}')
+        ->toContain($lightField.':where(html.dark *)[data-mks-filled] .fi-fo-field-label-content{color:var(--gray-300)}')
+        ->toContain($lightField.':where(html.dark *):focus-within .fi-fo-field-label-content{color:var(--primary-400)}');
+});
+
+test('a dark underline field keeps its error line while focused', function (): void {
+    $css = (string) file_get_contents(dirname(__DIR__, 3).'/resources/dist/mksine.css');
+
+    expect($css)->toContain('html.dark[data-field=underline] .fi-input-wrp:not(.fi-disabled):not(.fi-invalid):focus-within{');
 });
