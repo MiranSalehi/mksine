@@ -6,6 +6,8 @@ See [`docs/meta/upgrade-guide.md`](docs/meta/upgrade-guide.md) for migration not
 
 ## Unreleased
 
+## 1.27.0 - 2026-12-27
+
 ### Changed
 
 - **Sidebar flyouts show all their items.** The hover flyout grows to fit its items instead of stopping at 28rem, moves up when there is no room below its parent, and scrolls only when it is taller than the window, which it then fills from top to bottom.
