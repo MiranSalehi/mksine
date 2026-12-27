@@ -53,6 +53,17 @@ When adding an entry, copy this skeleton:
 
 - (none)
 
+## 1.27.0 (2026-12-27)
+
+### Action required
+
+- After upgrade: `php artisan filament:assets` and `php artisan optimize:clear`.
+
+### Behavior changes (non-breaking, but visible)
+
+- Sidebar hover flyouts grow to show all their items and scroll only when they are taller than the window.
+- Below 1024px the sidebar opens with every group closed except the one that holds the current page.
+
 ## 1.26.0 (2026-11-17)
 
 ### Action required

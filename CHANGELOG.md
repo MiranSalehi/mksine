@@ -6,8 +6,12 @@ See [`docs/meta/upgrade-guide.md`](docs/meta/upgrade-guide.md) for migration not
 
 ## Unreleased
 
+## 1.27.0 - 2026-12-27
+
 ### Changed
 
+- **Sidebar flyouts show all their items.** The hover flyout grows to fit its items instead of stopping at 28rem, moves up when there is no room below its parent, and scrolls only when it is taller than the window, which it then fills from top to bottom.
+- **On mobile the sidebar opens with its groups closed.** Only the group that holds the current page is open. Groups opened by hand close again the next time the menu is opened or a page is loaded.
 - **`MksineServiceProvider` is split into nine small providers** under `src/Providers/` (Core, Localization, Routes, AdminPanel, Content, Theme, Plugin, Hook, ErrorPages), down from 1,751 lines to about 350. `MksineServiceProvider` still is the only provider Laravel discovers: it runs the others' `register()` and `boot()` in the previous order, so routes, bindings, view and translation namespaces, assets, listeners, policies, commands and publish tags are unchanged (checked by comparing the booted app before and after). Hosts need no change; `vendor:publish --provider=Miran\Mksine\MksineServiceProvider` works as before.
 
 ## 1.26.2 - 2026-12-18

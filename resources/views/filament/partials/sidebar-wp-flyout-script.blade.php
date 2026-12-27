@@ -192,6 +192,42 @@
                 .forEach((group) => classifyGroup(group))
         }
 
+        /**
+         * Mobile drawer: every group starts closed except the one that holds the current page.
+         */
+        function resetMobileGroups() {
+            const store = window.Alpine?.store?.('sidebar')
+
+            if (window.matchMedia('(min-width: 1024px)').matches || ! Array.isArray(store?.collapsedGroups)) {
+                return
+            }
+
+            store.collapsedGroups = [
+                ...document.querySelectorAll('#fi-main-sidebar .fi-sidebar-group.fi-collapsible'),
+            ]
+                .filter((group) => groupTrigger(group) && ! group.classList.contains('fi-active'))
+                .map((group) => group.getAttribute('data-group-label'))
+        }
+
+        function watchSidebarOpen() {
+            // Panel navigation re-runs this script, but the Alpine store outlives it: watch it once.
+            if (window.mksineSidebarOpenWatched || ! window.Alpine?.store?.('sidebar')) {
+                return
+            }
+
+            window.mksineSidebarOpenWatched = true
+
+            window.Alpine.watch(
+                () => window.Alpine.store('sidebar').isOpen,
+                (isOpen) => {
+                    if (isOpen) {
+                        resetMobileGroups()
+                        queueMicrotask(classifyAll)
+                    }
+                },
+            )
+        }
+
         function ensureFlyoutShell() {
             if (flyoutEl && bridgeEl) {
                 return
@@ -277,10 +313,10 @@
             bridgeEl.hidden = false
 
             const panelHeight = Math.max(flyoutEl.getBoundingClientRect().height, 8)
-            let top = Math.max(8, rect.top)
+            let top = Math.max(0, rect.top)
 
-            if (top + panelHeight > window.innerHeight - 8) {
-                top = Math.max(8, window.innerHeight - panelHeight - 8)
+            if (top + panelHeight > window.innerHeight) {
+                top = Math.max(0, window.innerHeight - panelHeight)
             }
 
             flyoutEl.style.top = `${top}px`
@@ -419,6 +455,7 @@
                 return
             }
 
+            flyoutEl.scrollTop = 0
             activeGroup = group
             group.classList.add('mksine-nav-flyout-open')
             ensureCollapsed(group)
@@ -546,9 +583,14 @@
         function boot() {
             hideFlyout()
             classifyAll()
+            resetMobileGroups()
         }
 
         document.addEventListener('DOMContentLoaded', boot)
+        document.addEventListener('alpine:initialized', () => {
+            resetMobileGroups()
+            watchSidebarOpen()
+        })
         document.addEventListener('livewire:navigated', boot)
         document.addEventListener('livewire:init', () => {
             queueMicrotask(boot)
