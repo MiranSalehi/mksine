@@ -53,6 +53,12 @@ When adding an entry, copy this skeleton:
 
 - (none)
 
+## 1.27.2 (2026-12-29)
+
+### Action required
+
+- After upgrade: `php artisan optimize:clear`.
+
 ## 1.27.1 (2026-12-29)
 
 Security release: update from any earlier version. The Languages page could read or write PHP files outside the lang directories.
