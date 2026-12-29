@@ -53,6 +53,18 @@ When adding an entry, copy this skeleton:
 
 - (none)
 
+## 1.27.1 (2026-12-29)
+
+Security release: update from any earlier version. The Languages page could read or write PHP files outside the lang directories.
+
+### Action required
+
+- After upgrade: `php artisan optimize:clear`.
+
+### Behavior changes (non-breaking, but visible)
+
+- `AdminTranslationManager::setTranslations()` throws `InvalidArgumentException` for an invalid locale, a plugin or theme that is not installed, or a locale directory that is a symlink out of its lang directory.
+
 ## 1.27.0 (2026-12-27)
 
 ### Action required

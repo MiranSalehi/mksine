@@ -6,6 +6,8 @@ See [`docs/meta/upgrade-guide.md`](docs/meta/upgrade-guide.md) for migration not
 
 ## Unreleased
 
+## 1.27.1 - 2026-12-29
+
 ### Security
 
 - **The Languages page can no longer read or write PHP files outside the lang directories.** For plugin and theme sources, `AdminTranslationManager::getTranslations()` and `setTranslations()` used the locale sent by the browser without checking it, so a user with only the Languages permission could put `../` in it to read or overwrite other `.php` files, such as `bootstrap/cache/config.php`. Both now accept only valid locale codes and installed sources, and refuse a locale directory or file that is a symlink out of its lang directory. A refused save writes nothing. All releases from 1.0.0 to 1.27.0 are affected. Reported by Ugur Celik (uc.surf).
