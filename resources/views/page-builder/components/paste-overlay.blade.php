@@ -41,7 +41,7 @@
                         class="flex h-7 w-7 items-center justify-center rounded-lg text-gray-400 transition-colors hover:bg-gray-200 hover:text-gray-700 dark:text-gray-500 dark:hover:bg-white/[0.08] dark:hover:text-gray-300"
                         aria-label="{{ __('mksine::page_builder.close') }}"
                     >
-                        <x-heroicon-o-x-mark class="h-4 w-4" />
+                        <x-filament::icon icon="heroicon-o-x-mark" class="h-4 w-4" />
                     </button>
                 </div>
 

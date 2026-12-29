@@ -21,13 +21,13 @@
             class="shrink-0 cursor-grab rounded-md p-1 text-gray-300 transition-colors hover:bg-gray-100 hover:text-gray-500 active:cursor-grabbing dark:text-gray-600 dark:hover:bg-white/[0.06] dark:hover:text-gray-400"
             aria-label="Drag to reorder"
         >
-            <x-heroicon-o-bars-3 class="h-4 w-4" aria-hidden="true" />
+            <x-filament::icon icon="heroicon-o-bars-3" class="h-4 w-4" aria-hidden="true" />
         </div>
 
         {{-- Icon --}}
         @if($componentClass)
             <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary-50 text-primary-600 ring-1 ring-primary-100 dark:bg-primary-500/10 dark:text-primary-400 dark:ring-primary-500/20">
-                <x-dynamic-component :component="$componentClass::getIcon()" class="h-4 w-4" />
+                <x-filament::icon :icon="$componentClass::getIcon()" class="h-4 w-4" />
             </div>
         @endif
 
@@ -54,14 +54,14 @@
                 wire:click="moveBlockUp('{{ $block['id'] }}', {{ $parentId ? "'{$parentId}'" : 'null' }}, {{ $columnIndex ?? 'null' }})"
                 class="flex h-7 w-7 items-center justify-center rounded-md text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-700 dark:text-gray-500 dark:hover:bg-white/[0.07] dark:hover:text-gray-300"
                 title="{{ __('mksine::page_builder.move_up') }}" aria-label="{{ __('mksine::page_builder.move_up') }}"
-            ><x-heroicon-o-chevron-up class="h-3.5 w-3.5" /></button>
+            ><x-filament::icon icon="heroicon-o-chevron-up" class="h-3.5 w-3.5" /></button>
 
             <button
                 type="button"
                 wire:click="moveBlockDown('{{ $block['id'] }}', {{ $parentId ? "'{$parentId}'" : 'null' }}, {{ $columnIndex ?? 'null' }})"
                 class="flex h-7 w-7 items-center justify-center rounded-md text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-700 dark:text-gray-500 dark:hover:bg-white/[0.07] dark:hover:text-gray-300"
                 title="{{ __('mksine::page_builder.move_down') }}" aria-label="{{ __('mksine::page_builder.move_down') }}"
-            ><x-heroicon-o-chevron-down class="h-3.5 w-3.5" /></button>
+            ><x-filament::icon icon="heroicon-o-chevron-down" class="h-3.5 w-3.5" /></button>
 
             <div class="mx-1 h-4 w-px bg-gray-200 dark:bg-white/[0.08]"></div>
 
@@ -74,7 +74,7 @@
                 title="{{ __('mksine::page_builder.edit') }}" aria-label="{{ __('mksine::page_builder.edit') }}"
             >
                 <span wire:loading.class="opacity-0" wire:target="editBlock('{{ $block['id'] }}', {{ $parentId ? "'{$parentId}'" : 'null' }}, {{ $columnIndex ?? 'null' }})">
-                    <x-heroicon-o-pencil-square class="h-3.5 w-3.5" />
+                    <x-filament::icon icon="heroicon-o-pencil-square" class="h-3.5 w-3.5" />
                 </span>
                 <span
                     class="pointer-events-none absolute inset-0 hidden items-center justify-center"
@@ -94,7 +94,7 @@
                 title="{{ __('mksine::page_builder.duplicate') }}" aria-label="{{ __('mksine::page_builder.duplicate') }}"
             >
                 <span wire:loading.class="opacity-0" wire:target="duplicateBlock('{{ $block['id'] }}', {{ $parentId ? "'{$parentId}'" : 'null' }}, {{ $columnIndex ?? 'null' }})">
-                    <x-heroicon-o-document-duplicate class="h-3.5 w-3.5" />
+                    <x-filament::icon icon="heroicon-o-document-duplicate" class="h-3.5 w-3.5" />
                 </span>
                 <span
                     class="pointer-events-none absolute inset-0 hidden items-center justify-center"
@@ -111,7 +111,7 @@
                     @click="$wire.getBlockJsonForCopy('{{ $block['id'] }}', @js($parentId), @js($columnIndex)).then(() => { const j = $wire.copyBlockJson; if (!j) { window.dispatchEvent(new CustomEvent('copy-done', { detail: { blockId: '{{ $block['id'] }}', message: '{{ __('mksine::page_builder.copy_failed') }}', success: false } })); $wire.copyBlockJson = null; return; } const doCopy = () => { const ta = document.createElement('textarea'); ta.value = j; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }; if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') { navigator.clipboard.writeText(j).catch(() => { doCopy(); }); } else { doCopy(); } window.dispatchEvent(new CustomEvent('copy-done', { detail: { blockId: '{{ $block['id'] }}', message: '{{ __('mksine::page_builder.copied') }}', success: true } })); $wire.copyBlockJson = null; })"
                     class="flex h-7 w-7 items-center justify-center rounded-md text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-700 dark:text-gray-500 dark:hover:bg-white/[0.07] dark:hover:text-gray-300"
                     title="{{ __('mksine::page_builder.copy_cmd') }}" aria-label="{{ __('mksine::page_builder.copy_cmd') }}"
-                ><x-heroicon-o-clipboard-document class="h-3.5 w-3.5" /></button>
+                ><x-filament::icon icon="heroicon-o-clipboard-document" class="h-3.5 w-3.5" /></button>
                 <span
                     x-show="copyFeedback"
                     x-transition:enter="transition ease-out duration-150"
@@ -139,7 +139,7 @@
                 title="{{ __('mksine::page_builder.delete') }}" aria-label="{{ __('mksine::page_builder.delete') }}"
             >
                 <span wire:loading.class="opacity-0" wire:target="removeBlock('{{ $block['id'] }}', {{ $parentId ? "'{$parentId}'" : 'null' }}, {{ $columnIndex ?? 'null' }})">
-                    <x-heroicon-o-trash class="h-3.5 w-3.5" />
+                    <x-filament::icon icon="heroicon-o-trash" class="h-3.5 w-3.5" />
                 </span>
                 <span
                     class="pointer-events-none absolute inset-0 hidden items-center justify-center"
@@ -172,7 +172,7 @@
                                 wire:click="openComponentPanel(null, '{{ $block['id'] }}', {{ $colIndex }})"
                                 class="flex h-5 w-5 items-center justify-center rounded text-gray-400 transition-colors hover:bg-gray-200 hover:text-gray-700 dark:text-gray-500 dark:hover:bg-white/[0.08] dark:hover:text-gray-300"
                                 title="{{ __('mksine::page_builder.add_to_column') }}"
-                            ><x-heroicon-o-plus class="h-3.5 w-3.5" /></button>
+                            ><x-filament::icon icon="heroicon-o-plus" class="h-3.5 w-3.5" /></button>
                         </div>
 
                         @foreach($column['items'] as $itemIndex => $item)
@@ -187,7 +187,7 @@
                         @if(empty($column['items']))
                             <div class="flex flex-col items-center justify-center gap-2 py-5 text-center">
                                 <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100 dark:bg-white/[0.05]">
-                                    <x-heroicon-o-inbox class="h-5 w-5 text-gray-400 dark:text-gray-500" />
+                                    <x-filament::icon icon="heroicon-o-inbox" class="h-5 w-5 text-gray-400 dark:text-gray-500" />
                                 </div>
                                 <p class="text-[11px] text-gray-400 dark:text-gray-500">{{ __('mksine::page_builder.empty_column') }}</p>
                                 <button

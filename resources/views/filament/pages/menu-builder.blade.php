@@ -3,7 +3,7 @@
         {{-- No menu selected state --}}
         <div class="flex flex-col items-center justify-center py-24 text-center">
             <div class="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-primary-50 text-primary-600 ring-1 ring-primary-100 dark:bg-primary-500/10 dark:text-primary-400 dark:ring-primary-500/20">
-                <x-heroicon-o-bars-3-bottom-left class="h-7 w-7" />
+                <x-filament::icon icon="heroicon-o-bars-3-bottom-left" class="h-7 w-7" />
             </div>
             <h3 class="mb-1.5 text-[15px] font-semibold tracking-tight text-gray-900 dark:text-white">
                 {{ __('mksine::menu_builder.no_menu_selected') }}
@@ -22,7 +22,7 @@
                     {{-- Panel header --}}
                     <div class="flex items-center gap-3 border-b border-gray-100 px-4 py-3.5 dark:border-white/[0.06]">
                         <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary-50 text-primary-600 ring-1 ring-primary-100 dark:bg-primary-500/10 dark:text-primary-400 dark:ring-primary-500/20">
-                            <x-heroicon-o-plus-circle class="h-4 w-4" />
+                            <x-filament::icon icon="heroicon-o-plus-circle" class="h-4 w-4" />
                         </div>
                         <h3 class="text-[13px] font-semibold text-gray-900 dark:text-white">
                             {{ __('mksine::menu_builder.add_menu_items') }}
@@ -48,11 +48,11 @@
                                         <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gray-100 text-gray-500 dark:bg-white/[0.07] dark:text-gray-400"
                                             :class="expanded ? 'bg-primary-50 text-primary-600 dark:bg-primary-500/10 dark:text-primary-400' : ''"
                                         >
-                                            <x-dynamic-component :component="$source['icon']" class="h-3.5 w-3.5" />
+                                            <x-filament::icon :icon="$source['icon']" class="h-3.5 w-3.5" />
                                         </span>
                                         <span class="text-[13px] font-semibold text-gray-800 dark:text-gray-200">{{ $source['label'] }}</span>
                                     </span>
-                                    <x-heroicon-m-chevron-down
+                                    <x-filament::icon icon="heroicon-m-chevron-down"
                                         class="h-4 w-4 shrink-0 text-gray-400 transition-transform duration-200 dark:text-gray-500"
                                         ::class="{ 'rotate-180': expanded }"
                                     />
@@ -89,7 +89,7 @@
                                         <div class="space-y-2.5">
                                             {{-- Search --}}
                                             <div class="relative">
-                                                <x-heroicon-o-magnifying-glass class="pointer-events-none absolute start-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-gray-400" />
+                                                <x-filament::icon icon="heroicon-o-magnifying-glass" class="pointer-events-none absolute start-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-gray-400" />
                                                 <input
                                                     type="search"
                                                     value="{{ $sourceSearch[$key] ?? '' }}"
@@ -155,21 +155,21 @@
                                                                 wire:loading.attr="disabled"
                                                                 @disabled($cp <= 1)
                                                                 class="flex h-7 w-7 items-center justify-center rounded-lg border border-gray-200 bg-white text-gray-500 transition-colors hover:bg-gray-50 hover:text-gray-800 disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/[0.08] dark:bg-white/[0.04] dark:text-gray-400 dark:hover:bg-white/[0.07]"
-                                                            ><x-heroicon-o-chevron-left class="h-3.5 w-3.5" /></button>
+                                                            ><x-filament::icon icon="heroicon-o-chevron-left" class="h-3.5 w-3.5" /></button>
                                                             <button
                                                                 type="button"
                                                                 wire:click="setSourcePage('{{ $key }}', {{ $cp + 1 }})"
                                                                 wire:loading.attr="disabled"
                                                                 @disabled($cp >= $lastPage)
                                                                 class="flex h-7 w-7 items-center justify-center rounded-lg border border-gray-200 bg-white text-gray-500 transition-colors hover:bg-gray-50 hover:text-gray-800 disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/[0.08] dark:bg-white/[0.04] dark:text-gray-400 dark:hover:bg-white/[0.07]"
-                                                            ><x-heroicon-o-chevron-right class="h-3.5 w-3.5" /></button>
+                                                            ><x-filament::icon icon="heroicon-o-chevron-right" class="h-3.5 w-3.5" /></button>
                                                         </div>
                                                     </div>
                                                 @endif
                                             @else
                                                 <div class="flex items-center justify-center py-7">
                                                     <span class="inline-flex items-center gap-2 text-xs text-gray-400 dark:text-gray-500">
-                                                        <x-heroicon-o-arrow-path class="h-3.5 w-3.5 animate-spin" />
+                                                        <x-filament::icon icon="heroicon-o-arrow-path" class="h-3.5 w-3.5 animate-spin" />
                                                         {{ __('mksine::menu_builder.loading') }}
                                                     </span>
                                                 </div>
@@ -187,7 +187,7 @@
                                         wire:click="addItemFromSource('{{ $key }}')"
                                         class="mt-3 flex w-full items-center justify-center gap-2 rounded-lg bg-primary-600 px-4 py-2.5 text-xs font-semibold text-white shadow-[0_2px_6px_0_color-mix(in_oklab,var(--primary-600)_28%,transparent)] transition-colors hover:bg-primary-700"
                                     >
-                                        <x-heroicon-m-plus class="h-3.5 w-3.5" />
+                                        <x-filament::icon icon="heroicon-m-plus" class="h-3.5 w-3.5" />
                                         {{ __('mksine::menu_builder.add_to_menu') }}
                                     </button>
                                 </div>
@@ -205,7 +205,7 @@
                     <div class="flex items-center justify-between gap-4 border-b border-gray-100 px-4 py-3.5 dark:border-white/[0.06]">
                         <div class="flex items-center gap-3">
                             <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary-50 text-primary-600 ring-1 ring-primary-100 dark:bg-primary-500/10 dark:text-primary-400 dark:ring-primary-500/20">
-                                <x-heroicon-o-bars-3 class="h-4 w-4" />
+                                <x-filament::icon icon="heroicon-o-bars-3" class="h-4 w-4" />
                             </div>
                             <div>
                                 <h3 class="text-[13px] font-semibold text-gray-900 dark:text-white">
@@ -226,7 +226,7 @@
                         @if(count($menuItems) === 0)
                             <div class="flex flex-col items-center justify-center rounded-xl border border-dashed border-primary-200 bg-primary-50/20 py-16 text-center dark:border-primary-500/25 dark:bg-primary-500/[0.03]">
                                 <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-primary-50 text-primary-500 ring-1 ring-primary-100 dark:bg-primary-500/10 dark:text-primary-400 dark:ring-primary-500/20">
-                                    <x-heroicon-o-bars-3-bottom-left class="h-6 w-6" />
+                                    <x-filament::icon icon="heroicon-o-bars-3-bottom-left" class="h-6 w-6" />
                                 </div>
                                 <p class="text-[13px] font-semibold text-gray-700 dark:text-gray-300">
                                     {{ __('mksine::menu_builder.add_items_from_left') }}

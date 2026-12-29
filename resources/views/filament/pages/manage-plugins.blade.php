@@ -21,7 +21,7 @@
                     <div class="relative mb-6">
                         <div class="absolute inset-0 rounded-2xl bg-primary-500/10 blur-2xl"></div>
                         <div class="relative flex h-24 w-24 items-center justify-center rounded-2xl bg-gradient-to-br from-primary-500/20 to-primary-600/10 ring-1 ring-primary-500/20 dark:from-primary-500/30 dark:to-primary-600/20">
-                            <x-heroicon-o-puzzle-piece class="h-12 w-12 text-primary-500 dark:text-primary-400" />
+                            <x-filament::icon icon="heroicon-o-puzzle-piece" class="h-12 w-12 text-primary-500 dark:text-primary-400" />
                         </div>
                     </div>
                     <h3 class="text-xl font-semibold text-gray-900 dark:text-white">
@@ -122,7 +122,7 @@
                                                 'flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ring-1 ring-inset ring-white/60 dark:ring-white/10',
                                                 $this->getPluginIconGradientClasses($status),
                                             ])>
-                                                <x-heroicon-o-puzzle-piece class="h-5 w-5 text-gray-600 dark:text-gray-300" />
+                                                <x-filament::icon icon="heroicon-o-puzzle-piece" class="h-5 w-5 text-gray-600 dark:text-gray-300" />
                                             </div>
                                             @endif
                                             <div class="min-w-0 flex-1">
@@ -139,7 +139,7 @@
                                                 @endif
                                                 @if ($status === 'boot_failed')
                                                     <p class="mt-2 flex items-start gap-1.5 text-xs text-danger-600 dark:text-danger-400">
-                                                        <x-heroicon-o-exclamation-triangle class="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                                                        <x-filament::icon icon="heroicon-o-exclamation-triangle" class="mt-0.5 h-3.5 w-3.5 shrink-0" />
                                                         <span>{{ __('mksine::plugins.boot_failed_message') }}</span>
                                                     </p>
                                                 @endif

@@ -28,21 +28,21 @@
                     {{ $name }}
                 </button>
                 <button type="button" wire:click="moveNavigatorBlock('{{ $blockId }}', 'up', {{ $parentId ? "'{$parentId}'" : 'null' }}, {{ $columnIndex ?? 'null' }})" class="rounded p-1 text-gray-400 hover:bg-gray-100" title="{{ __('mksine::page_builder.move_up') }}" aria-label="{{ __('mksine::page_builder.move_up') }}">
-                    <x-heroicon-o-chevron-up class="h-3.5 w-3.5" />
+                    <x-filament::icon icon="heroicon-o-chevron-up" class="h-3.5 w-3.5" />
                 </button>
                 <button type="button" wire:click="moveNavigatorBlock('{{ $blockId }}', 'down', {{ $parentId ? "'{$parentId}'" : 'null' }}, {{ $columnIndex ?? 'null' }})" class="rounded p-1 text-gray-400 hover:bg-gray-100" title="{{ __('mksine::page_builder.move_down') }}" aria-label="{{ __('mksine::page_builder.move_down') }}">
-                    <x-heroicon-o-chevron-down class="h-3.5 w-3.5" />
+                    <x-filament::icon icon="heroicon-o-chevron-down" class="h-3.5 w-3.5" />
                 </button>
                 <button type="button" wire:click="editBlock('{{ $blockId }}', {{ $parentId ? "'{$parentId}'" : 'null' }}, {{ $columnIndex ?? 'null' }})" class="rounded p-1 text-gray-400 hover:bg-gray-100" title="{{ __('mksine::page_builder.edit') }}" aria-label="{{ __('mksine::page_builder.edit') }}">
-                    <x-heroicon-o-pencil-square class="h-3.5 w-3.5" />
+                    <x-filament::icon icon="heroicon-o-pencil-square" class="h-3.5 w-3.5" />
                 </button>
                 @if (($block['type'] ?? '') === 'section_ref')
                     <button type="button" wire:click="unlinkSection('{{ $blockId }}')" class="rounded p-1 text-gray-400 hover:bg-gray-100" title="{{ __('mksine::page_builder.section_unlink') }}" aria-label="{{ __('mksine::page_builder.section_unlink') }}">
-                        <x-heroicon-o-x-mark class="h-3.5 w-3.5" />
+                        <x-filament::icon icon="heroicon-o-x-mark" class="h-3.5 w-3.5" />
                     </button>
                 @endif
                 <button type="button" wire:click="removeBlock('{{ $blockId }}', {{ $parentId ? "'{$parentId}'" : 'null' }}, {{ $columnIndex ?? 'null' }})" class="rounded p-1 text-gray-400 hover:bg-gray-100" title="{{ __('mksine::page_builder.delete') }}" aria-label="{{ __('mksine::page_builder.delete') }}">
-                    <x-heroicon-o-trash class="h-3.5 w-3.5" />
+                    <x-filament::icon icon="heroicon-o-trash" class="h-3.5 w-3.5" />
                 </button>
             </div>
             @if (! empty($block['children']) && is_array($block['children']))

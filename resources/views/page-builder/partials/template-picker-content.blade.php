@@ -3,7 +3,7 @@
 </p>
 
 <div class="mb-4 flex items-start gap-2.5 rounded-xl border border-warning-200/80 bg-warning-50 px-4 py-3 text-xs text-warning-800 dark:border-warning-500/20 dark:bg-warning-500/10 dark:text-warning-300">
-    <x-heroicon-o-exclamation-triangle class="mt-0.5 h-3.5 w-3.5 shrink-0" />
+    <x-filament::icon icon="heroicon-o-exclamation-triangle" class="mt-0.5 h-3.5 w-3.5 shrink-0" />
     <span>{{ __('mksine::page_builder.template_warning_replace') }}</span>
 </div>
 
@@ -27,7 +27,7 @@
                         >
                             <div class="relative mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100 text-gray-500 transition-colors group-hover:bg-primary-50 group-hover:text-primary-600 dark:bg-white/[0.06] dark:text-gray-400 dark:group-hover:bg-primary-500/10 dark:group-hover:text-primary-400">
                                 <span wire:loading.class="opacity-0" wire:target="loadTemplate('{{ $key }}')">
-                                    <x-heroicon-o-squares-2x2 class="h-5 w-5" />
+                                    <x-filament::icon icon="heroicon-o-squares-2x2" class="h-5 w-5" />
                                 </span>
                                 <span
                                     class="pointer-events-none absolute inset-0 hidden items-center justify-center"
@@ -47,7 +47,7 @@
                             @endif
                             <span class="mt-2.5 inline-flex items-center gap-1 text-[11px] font-semibold text-primary-600 opacity-0 transition-opacity group-hover:opacity-100 dark:text-primary-400">
                                 {{ __('mksine::page_builder.use_template_button') }}
-                                <x-heroicon-o-arrow-right class="h-3 w-3" />
+                                <x-filament::icon icon="heroicon-o-arrow-right" class="h-3 w-3" />
                             </span>
                         </button>
                     @endforeach

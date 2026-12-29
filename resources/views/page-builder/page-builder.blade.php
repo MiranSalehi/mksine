@@ -230,7 +230,7 @@
                                 class="mksine-pb-empty flex w-full items-center gap-3 bg-transparent px-3.5 py-3 text-start"
                             >
                                 <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-primary-600 shadow-sm ring-1 ring-primary-100 dark:bg-gray-900 dark:text-primary-300 dark:ring-white/10">
-                                    <x-heroicon-o-squares-2x2 class="h-5 w-5" aria-hidden="true" />
+                                    <x-filament::icon icon="heroicon-o-squares-2x2" class="h-5 w-5" aria-hidden="true" />
                                 </span>
                                 <span class="min-w-0 flex-1">
                                     <span class="block truncate text-sm font-semibold tracking-tight text-gray-900 dark:text-gray-50">{{ __('mksine::page_builder.your_page_is_empty') }}</span>
@@ -239,7 +239,7 @@
                                 <span class="mksine-pb-empty-cta inline-flex h-8 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-primary-600 px-3 text-xs font-semibold text-white shadow-[0_2px_8px_0_color-mix(in_oklab,var(--primary-600)_30%,transparent)]">
                                     <span class="relative inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center">
                                         <span wire:loading.class="opacity-0" wire:target="addBlockAtPosition">
-                                            <x-heroicon-o-plus class="h-3.5 w-3.5" />
+                                            <x-filament::icon icon="heroicon-o-plus" class="h-3.5 w-3.5" />
                                         </span>
                                         <span
                                             class="pointer-events-none absolute inset-0 hidden items-center justify-center"

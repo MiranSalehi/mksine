@@ -6,6 +6,12 @@ See [`docs/meta/upgrade-guide.md`](docs/meta/upgrade-guide.md) for migration not
 
 ## Unreleased
 
+## 1.27.2 - 2026-12-29
+
+### Fixed
+
+- **The admin panel no longer fails with a 500 error on a clean install.** Filament turns off `<x-heroicon-*>` components in the panel, and 23 package views (media picker, menu builder, page builder, plugins, themes, marketplace, SEO analysis) still used them or a dynamic component for icons, so `/admin/login` stopped with "Unable to locate a class or view for component [heroicon-o-photo]". Apps with `livewire/flux` did not show it, because Flux registers the icons earlier. These views now use `<x-filament::icon>`; sizes and colours are unchanged.
+
 ## 1.27.1 - 2026-12-29
 
 ### Security

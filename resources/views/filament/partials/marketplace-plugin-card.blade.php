@@ -55,10 +55,10 @@
                 'bg-warning-500' => $hasUpdate,
             ])>
                 @if ($hasUpdate)
-                    <x-heroicon-s-arrow-path class="h-3 w-3" />
+                    <x-filament::icon icon="heroicon-s-arrow-path" class="h-3 w-3" />
                     {{ __('mksine::marketplace.update') }}
                 @else
-                    <x-heroicon-s-check class="h-3 w-3" />
+                    <x-filament::icon icon="heroicon-s-check" class="h-3 w-3" />
                     {{ __('mksine::marketplace.installed_badge') }}
                 @endif
             </span>
@@ -126,9 +126,9 @@
                     <span class="inline-flex items-center gap-0.5" aria-hidden="true">
                         @foreach ($listing->ratingStarStates() as $starState)
                             @if ($starState === 'full')
-                                <x-heroicon-s-star class="h-3.5 w-3.5 text-warning-400" />
+                                <x-filament::icon icon="heroicon-s-star" class="h-3.5 w-3.5 text-warning-400" />
                             @else
-                                <x-heroicon-o-star class="h-3.5 w-3.5 text-gray-300 dark:text-gray-600" />
+                                <x-filament::icon icon="heroicon-o-star" class="h-3.5 w-3.5 text-gray-300 dark:text-gray-600" />
                             @endif
                         @endforeach
                     </span>

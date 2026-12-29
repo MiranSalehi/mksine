@@ -58,11 +58,11 @@
                             @endphp
                             <li class="flex items-start gap-2 text-sm {{ $itemClasses }}">
                                 @if ($finding->status === 'good')
-                                    <x-heroicon-o-check-circle class="mt-0.5 h-4 w-4 shrink-0" />
+                                    <x-filament::icon icon="heroicon-o-check-circle" class="mt-0.5 h-4 w-4 shrink-0" />
                                 @elseif ($finding->status === 'ok')
-                                    <x-heroicon-o-exclamation-triangle class="mt-0.5 h-4 w-4 shrink-0" />
+                                    <x-filament::icon icon="heroicon-o-exclamation-triangle" class="mt-0.5 h-4 w-4 shrink-0" />
                                 @else
-                                    <x-heroicon-o-x-circle class="mt-0.5 h-4 w-4 shrink-0" />
+                                    <x-filament::icon icon="heroicon-o-x-circle" class="mt-0.5 h-4 w-4 shrink-0" />
                                 @endif
                                 <span>{{ $finding->label() }}</span>
                             </li>
