@@ -105,7 +105,7 @@ app(AdminTranslationManager::class)->setTranslations(
 
 `AdminTranslationManager::setTranslations` throws:
 
-- `InvalidArgumentException` if `fileKey` is invalid or the write path can’t be resolved (e.g. plugin missing `translationsPath()`).
+- `InvalidArgumentException` if `locale` or `fileKey` is invalid, the plugin/theme isn’t installed, or the write path can’t be resolved inside its lang directories (e.g. plugin missing `translationsPath()`, or a locale directory symlinked elsewhere). Nothing is written.
 - `RuntimeException` if the vendor copy fails (disk full, permission denied).
 
 ## Honest limitations
