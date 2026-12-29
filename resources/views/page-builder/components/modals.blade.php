@@ -65,7 +65,7 @@
                                 wire:target='setComponentPickerTab(@json($category))'
                             >
                                 @if(!empty($meta['icon']))
-                                    <x-dynamic-component :component="$meta['icon']" class="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                                    <x-filament::icon :icon="$meta['icon']" class="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                                 @endif
                                 <span class="whitespace-nowrap">{{ $meta['name'] ?? $category }}</span>
                             </span>
@@ -92,7 +92,7 @@
             >
                 @if(empty($pickerItems))
                     <div class="flex flex-col items-center justify-center gap-2 py-16 text-center" :hidden="q.trim() !== ''">
-                        <x-heroicon-o-squares-2x2 class="h-9 w-9 text-gray-300 dark:text-gray-600" aria-hidden="true" />
+                        <x-filament::icon icon="heroicon-o-squares-2x2" class="h-9 w-9 text-gray-300 dark:text-gray-600" aria-hidden="true" />
                         <p class="text-sm text-gray-400 dark:text-gray-500">{{ __('mksine::page_builder.no_components_in_category') }}</p>
                     </div>
                 @endif
@@ -118,7 +118,7 @@
                                 >
                                     <div class="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gray-100 text-gray-500 transition-colors group-hover:bg-primary-50 group-hover:text-primary-600 dark:bg-white/[0.06] dark:text-gray-400 dark:group-hover:bg-primary-500/10 dark:group-hover:text-primary-400">
                                         <span wire:loading.class="opacity-0" wire:target="{{ $addBlockTarget }}">
-                                            <x-dynamic-component :component="$info['icon']" class="h-5 w-5" aria-hidden="true" />
+                                            <x-filament::icon :icon="$info['icon']" class="h-5 w-5" aria-hidden="true" />
                                         </span>
                                         <span
                                             class="pointer-events-none absolute inset-0 hidden items-center justify-center"

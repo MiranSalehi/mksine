@@ -67,7 +67,7 @@
         >
             <span class="relative inline-flex h-4 w-4 shrink-0 items-center justify-center">
                 <span wire:loading.class="opacity-0" wire:target="showInstalledCatalog">
-                    <x-heroicon-o-check-circle class="h-4 w-4" />
+                    <x-filament::icon icon="heroicon-o-check-circle" class="h-4 w-4" />
                 </span>
                 <span
                     class="pointer-events-none absolute inset-0 hidden items-center justify-center"
@@ -94,7 +94,7 @@
         >
             <span class="relative inline-flex h-4 w-4 shrink-0 items-center justify-center">
                 <span wire:loading.class="opacity-0" wire:target="showMarketplaceCatalog">
-                    <x-heroicon-o-squares-plus class="h-4 w-4" />
+                    <x-filament::icon icon="heroicon-o-squares-plus" class="h-4 w-4" />
                 </span>
                 <span
                     class="pointer-events-none absolute inset-0 hidden items-center justify-center"
@@ -147,7 +147,7 @@
             </div>
 
             <div class="relative">
-                <x-heroicon-o-magnifying-glass class="pointer-events-none absolute start-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400 dark:text-gray-500" />
+                <x-filament::icon icon="heroicon-o-magnifying-glass" class="pointer-events-none absolute start-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400 dark:text-gray-500" />
                 <input
                     type="search"
                     wire:model.live.debounce.400ms="marketplaceSearch"
@@ -257,7 +257,7 @@
                                         <h4 class="text-sm font-semibold text-gray-900 dark:text-white">{{ $listing->name }}</h4>
                                         @if ($themeState === 'installed')
                                             <span class="inline-flex shrink-0 items-center gap-1 rounded-full bg-success-100 px-2 py-0.5 text-[11px] font-semibold text-success-800 dark:bg-success-500/20 dark:text-success-200" role="status">
-                                                <x-heroicon-s-check class="h-3 w-3" />
+                                                <x-filament::icon icon="heroicon-s-check" class="h-3 w-3" />
                                                 {{ __('mksine::marketplace.installed_badge') }}
                                             </span>
                                         @elseif ($themeState === 'update')

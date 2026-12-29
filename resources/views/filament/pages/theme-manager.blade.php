@@ -39,7 +39,7 @@
                             <div class="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-primary-500/20 via-primary-500/10 to-primary-500/20 dark:from-primary-500/30 dark:to-primary-600/20">
                                 <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_start,_var(--tw-gradient-stops))] from-white/50 to-transparent dark:from-white/10 dark:to-transparent"></div>
                                 <div class="relative flex h-20 w-20 items-center justify-center rounded-xl bg-white/70 shadow-lg backdrop-blur-sm dark:bg-white/15">
-                                    <x-heroicon-o-paint-brush class="h-10 w-10 text-gray-600 dark:text-gray-300" />
+                                    <x-filament::icon icon="heroicon-o-paint-brush" class="h-10 w-10 text-gray-600 dark:text-gray-300" />
                                 </div>
                             </div>
                         @endif
@@ -48,7 +48,7 @@
                         @if($isActive)
                             <div class="absolute end-3 top-3 rtl:end-auto rtl:left-3">
                                 <span class="inline-flex items-center gap-1 rounded-full bg-primary-500 px-2.5 py-1 text-xs font-medium text-white shadow-lg">
-                                    <x-heroicon-s-check class="h-3.5 w-3.5" />
+                                    <x-filament::icon icon="heroicon-s-check" class="h-3.5 w-3.5" />
                                     {{ __('mksine::themes.active') }}
                                 </span>
                             </div>
@@ -103,7 +103,7 @@
                         @if($theme->hasAssets())
                             <div class="mb-4">
                                 <span class="inline-flex items-center gap-1.5 rounded-lg bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-600 dark:bg-gray-700/80 dark:text-gray-300">
-                                    <x-heroicon-s-check-circle class="h-3.5 w-3.5 text-success-500 dark:text-success-400" />
+                                    <x-filament::icon icon="heroicon-s-check-circle" class="h-3.5 w-3.5 text-success-500 dark:text-success-400" />
                                     {{ __('mksine::themes.assets_ready') }}
                                 </span>
                             </div>
@@ -177,7 +177,7 @@
                             <div class="relative mb-6">
                                 <div class="absolute inset-0 rounded-2xl bg-primary-500/10 blur-2xl"></div>
                                 <div class="relative flex h-24 w-24 items-center justify-center rounded-2xl bg-gradient-to-br from-primary-500/20 via-primary-500/20 to-primary-500/20 ring-1 ring-primary-500/20 dark:from-primary-500/30 dark:to-primary-600/20">
-                                    <x-heroicon-o-paint-brush class="h-12 w-12 text-primary-500 dark:text-primary-400" />
+                                    <x-filament::icon icon="heroicon-o-paint-brush" class="h-12 w-12 text-primary-500 dark:text-primary-400" />
                                 </div>
                             </div>
                             <h3 class="text-xl font-semibold text-gray-900 dark:text-white">

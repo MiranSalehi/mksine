@@ -60,7 +60,7 @@
                             :aria-selected="activeTab === {{ $index }}"
                         >
                             @if($icon)
-                                <x-dynamic-component :component="$icon" class="w-4 h-4" />
+                                <x-filament::icon :icon="$icon" class="w-4 h-4" />
                             @endif
                             {{ $title }}
                         </button>

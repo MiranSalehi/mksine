@@ -12,10 +12,10 @@
                 title="{{ __('mksine::page_builder.exit_full_screen') }}"
                 aria-label="{{ __('mksine::page_builder.exit_full_screen') }}"
             >
-                <x-heroicon-o-arrows-pointing-in class="h-3.5 w-3.5" />
+                <x-filament::icon icon="heroicon-o-arrows-pointing-in" class="h-3.5 w-3.5" />
             </button>
             <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary-600 text-white shadow-[0_2px_8px_0_color-mix(in_oklab,var(--primary-600)_35%,transparent)]" x-show="!fullScreen">
-                <x-heroicon-o-squares-2x2 class="h-4.5 w-4.5" />
+                <x-filament::icon icon="heroicon-o-squares-2x2" class="h-4.5 w-4.5" />
             </div>
             <div class="min-w-0" x-show="!fullScreen">
                 <p class="truncate text-[13px] font-semibold leading-tight text-gray-900 dark:text-white">
@@ -60,7 +60,7 @@
                 >
                     <span class="relative inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center text-primary-500 dark:text-primary-400">
                         <span wire:loading.class="opacity-0" wire:target="toggleTemplatePanel,loadTemplate">
-                            <x-heroicon-o-sparkles class="h-3.5 w-3.5" />
+                            <x-filament::icon icon="heroicon-o-sparkles" class="h-3.5 w-3.5" />
                         </span>
                         <span
                             class="pointer-events-none absolute inset-0 hidden items-center justify-center"
@@ -90,7 +90,7 @@
                     aria-label="{{ __('mksine::page_builder.undo') }}"
                 >
                     <span wire:loading.class="opacity-0" wire:target="undo">
-                        <x-heroicon-o-arrow-uturn-left class="h-3.5 w-3.5" />
+                        <x-filament::icon icon="heroicon-o-arrow-uturn-left" class="h-3.5 w-3.5" />
                     </span>
                     <span
                         class="pointer-events-none absolute inset-0 hidden items-center justify-center"
@@ -115,7 +115,7 @@
                     aria-label="{{ __('mksine::page_builder.redo') }}"
                 >
                     <span wire:loading.class="opacity-0" wire:target="redo">
-                        <x-heroicon-o-arrow-uturn-right class="h-3.5 w-3.5" />
+                        <x-filament::icon icon="heroicon-o-arrow-uturn-right" class="h-3.5 w-3.5" />
                     </span>
                     <span
                         class="pointer-events-none absolute inset-0 hidden items-center justify-center"
@@ -136,8 +136,8 @@
                 :title="fullScreen ? '{{ __('mksine::page_builder.exit_full_screen') }}' : '{{ __('mksine::page_builder.full_screen') }}'"
                 :aria-label="fullScreen ? '{{ __('mksine::page_builder.exit_full_screen') }}' : '{{ __('mksine::page_builder.full_screen') }}'"
             >
-                <span x-show="!fullScreen" class="inline-flex"><x-heroicon-o-arrows-pointing-out class="h-3.5 w-3.5" /></span>
-                <span x-show="fullScreen" class="inline-flex" x-cloak><x-heroicon-o-arrows-pointing-in class="h-3.5 w-3.5" /></span>
+                <span x-show="!fullScreen" class="inline-flex"><x-filament::icon icon="heroicon-o-arrows-pointing-out" class="h-3.5 w-3.5" /></span>
+                <span x-show="fullScreen" class="inline-flex" x-cloak><x-filament::icon icon="heroicon-o-arrows-pointing-in" class="h-3.5 w-3.5" /></span>
                 <span class="hidden sm:inline" x-text="fullScreen ? '{{ __('mksine::page_builder.exit_full_screen') }}' : '{{ __('mksine::page_builder.full_screen') }}'"></span>
             </button>
 
@@ -156,7 +156,7 @@
             >
                 <span class="relative inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center">
                     <span wire:loading.class="opacity-0" wire:target="openComponentPanel">
-                        <x-heroicon-o-plus class="h-3.5 w-3.5" />
+                        <x-filament::icon icon="heroicon-o-plus" class="h-3.5 w-3.5" />
                     </span>
                     <span
                         class="pointer-events-none absolute inset-0 hidden items-center justify-center"

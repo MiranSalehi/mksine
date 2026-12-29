@@ -56,7 +56,7 @@
                 <div {!! \Miran\Mksine\Core\PageBuilder\BlockRegion::attributes('features', (bool) ($preview ?? false), $index) !!} class="{{ $cardClasses }} transition-colors duration-200 hover:border-violet-200 dark:hover:border-violet-500/30">
                     @if ($icon && $iconStyle !== 'none')
                         <div class="{{ $iconBgClasses }}">
-                            <x-dynamic-component :component="$icon" class="h-6 w-6 text-violet-700 dark:text-violet-300" />
+                            <x-filament::icon :icon="$icon" class="h-6 w-6 text-violet-700 dark:text-violet-300" />
                         </div>
                     @endif
 

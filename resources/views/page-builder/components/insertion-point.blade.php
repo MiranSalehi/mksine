@@ -11,7 +11,7 @@
             aria-label="{{ __('mksine::page_builder.add_component_here') }}"
         >
             <span class="flex h-5 w-5 items-center justify-center rounded-full bg-primary-600 text-white">
-                <x-heroicon-o-plus class="h-3 w-3" />
+                <x-filament::icon icon="heroicon-o-plus" class="h-3 w-3" />
             </span>
             {{ __('mksine::page_builder.add_component_here') }}
         </button>
@@ -22,7 +22,7 @@
             title="{{ __('mksine::page_builder.paste_cmd') }}"
             aria-label="{{ __('mksine::page_builder.paste') }}"
         >
-            <x-heroicon-o-clipboard-document class="h-3.5 w-3.5" />
+            <x-filament::icon icon="heroicon-o-clipboard-document" class="h-3.5 w-3.5" />
             {{ __('mksine::page_builder.paste') }}
         </button>
     </div>

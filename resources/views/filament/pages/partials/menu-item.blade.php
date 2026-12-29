@@ -37,7 +37,7 @@
                 type="button"
                 class="drag-handle shrink-0 cursor-grab rounded-md p-1 text-gray-300 transition-colors hover:bg-gray-100 hover:text-gray-500 active:cursor-grabbing dark:text-gray-600 dark:hover:bg-white/[0.06] dark:hover:text-gray-400"
             >
-                <x-heroicon-m-bars-2 class="h-4 w-4" />
+                <x-filament::icon icon="heroicon-m-bars-2" class="h-4 w-4" />
             </button>
 
             {{-- Type badge --}}
@@ -71,7 +71,7 @@
                         class="flex h-7 items-center gap-1 rounded-md px-1.5 text-gray-400 transition-colors hover:bg-primary-50 hover:text-primary-600 dark:text-gray-500 dark:hover:bg-primary-500/10 dark:hover:text-primary-400"
                         title="{{ __('mksine::menu_builder.outdent') }}"
                     >
-                        <x-heroicon-m-arrow-uturn-left class="h-3.5 w-3.5" />
+                        <x-filament::icon icon="heroicon-m-arrow-uturn-left" class="h-3.5 w-3.5" />
                         <span class="text-[10px] font-semibold leading-none">{{ __('mksine::menu_builder.outdent_short') }}</span>
                     </button>
                 @endif
@@ -82,7 +82,7 @@
                     class="flex h-7 items-center gap-1 rounded-md px-1.5 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-700 dark:text-gray-500 dark:hover:bg-white/[0.07] dark:hover:text-gray-300"
                     title="{{ __('mksine::menu_builder.indent') }}"
                 >
-                    <x-heroicon-m-arrow-down-right class="h-3.5 w-3.5" />
+                    <x-filament::icon icon="heroicon-m-arrow-down-right" class="h-3.5 w-3.5" />
                     <span class="text-[10px] font-semibold leading-none">{{ __('mksine::menu_builder.indent_short') }}</span>
                 </button>
 
@@ -93,7 +93,7 @@
                     wire:click="mountAction('editItem', { itemId: {{ $item['id'] }} })"
                     class="flex h-7 w-7 items-center justify-center rounded-md text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-700 dark:text-gray-500 dark:hover:bg-white/[0.07] dark:hover:text-gray-300"
                     title="{{ __('mksine::menu_builder.edit') }}"
-                ><x-heroicon-m-pencil-square class="h-3.5 w-3.5" /></button>
+                ><x-filament::icon icon="heroicon-m-pencil-square" class="h-3.5 w-3.5" /></button>
 
                 <button
                     type="button"
@@ -101,7 +101,7 @@
                     wire:confirm="{{ __('mksine::menu_builder.remove_item_confirm') }}"
                     class="flex h-7 w-7 items-center justify-center rounded-md text-gray-400 transition-colors hover:bg-danger-50 hover:text-danger-500 dark:text-gray-500 dark:hover:bg-danger-500/10 dark:hover:text-danger-400"
                     title="{{ __('mksine::menu_builder.remove') }}"
-                ><x-heroicon-m-trash class="h-3.5 w-3.5" /></button>
+                ><x-filament::icon icon="heroicon-m-trash" class="h-3.5 w-3.5" /></button>
             </div>
         </div>
     </div>

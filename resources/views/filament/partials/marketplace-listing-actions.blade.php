@@ -31,7 +31,7 @@
                 </button>
             @elseif ($installed)
                 <span class="{{ $installedChipClass }}" role="status">
-                    <x-heroicon-s-check class="h-3.5 w-3.5" />
+                    <x-filament::icon icon="heroicon-s-check" class="h-3.5 w-3.5" />
                     {{ __('mksine::marketplace.installed_badge') }}
                 </span>
             @else
@@ -76,7 +76,7 @@
             </x-filament::button>
         @elseif ($installed)
             <span class="inline-flex h-8 items-center justify-center gap-1.5 rounded-full bg-success-100 px-2.5 text-xs font-semibold text-success-800 dark:bg-success-500/20 dark:text-success-200" role="status">
-                <x-heroicon-s-check class="h-3.5 w-3.5" />
+                <x-filament::icon icon="heroicon-s-check" class="h-3.5 w-3.5" />
                 {{ __('mksine::marketplace.installed_badge') }}
             </span>
         @else

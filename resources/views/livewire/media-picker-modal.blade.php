@@ -162,7 +162,7 @@
                 <div class="flex items-center justify-between gap-4 border-b border-gray-200/80 bg-gray-50/80 px-6 py-4 rtl:flex-row-reverse dark:border-gray-700/50 dark:bg-gray-800/50">
                     <div class="flex min-w-0 items-center gap-3 rtl:flex-row-reverse">
                         <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-100 dark:bg-primary-500/20">
-                            <x-heroicon-o-photo class="h-5 w-5 text-primary-600 dark:text-primary-400" />
+                            <x-filament::icon icon="heroicon-o-photo" class="h-5 w-5 text-primary-600 dark:text-primary-400" />
                         </div>
                         <div>
                             <h2 class="text-lg font-semibold text-gray-900 dark:text-white">
@@ -178,7 +178,7 @@
                         x-on:click="closeAnimated()"
                         class="flex h-9 w-9 items-center justify-center rounded-lg text-gray-400 transition-colors hover:bg-gray-200 hover:text-gray-600 dark:hover:bg-gray-700 dark:hover:text-gray-300"
                     >
-                        <x-heroicon-o-x-mark class="h-5 w-5" />
+                        <x-filament::icon icon="heroicon-o-x-mark" class="h-5 w-5" />
                     </button>
                 </div>
 
@@ -189,7 +189,7 @@
                     {{-- Search & Filters Bar --}}
                     <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
                         <div class="relative flex-1">
-                            <x-heroicon-o-magnifying-glass class="absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+                            <x-filament::icon icon="heroicon-o-magnifying-glass" class="absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
                             <input
                                 type="text"
                                 wire:model.live.debounce.300ms="search"
@@ -206,7 +206,7 @@
                                     <option value="{{ $value }}">{{ $label }}</option>
                                 @endforeach
                             </select>
-                            <x-heroicon-o-chevron-down class="pointer-events-none absolute end-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+                            <x-filament::icon icon="heroicon-o-chevron-down" class="pointer-events-none absolute end-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
                         </div>
                     </div>
 
@@ -252,7 +252,7 @@
                     >
                         <div class="flex flex-col items-center justify-center gap-3 text-center sm:flex-row sm:items-center sm:gap-4 sm:text-start">
                             <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white shadow-sm dark:bg-gray-700/50">
-                                <x-heroicon-o-cloud-arrow-up class="h-6 w-6 text-gray-400 dark:text-gray-500" />
+                                <x-filament::icon icon="heroicon-o-cloud-arrow-up" class="h-6 w-6 text-gray-400 dark:text-gray-500" />
                             </div>
                             <div class="min-w-0">
                                 <p class="text-sm font-medium text-gray-700 dark:text-gray-300">
@@ -371,7 +371,7 @@
                                     class="absolute inset-0 bg-primary-500/15"
                                 >
                                     <div class="absolute end-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-primary-500 shadow-md">
-                                        <x-heroicon-s-check class="h-3.5 w-3.5 text-white" />
+                                        <x-filament::icon icon="heroicon-s-check" class="h-3.5 w-3.5 text-white" />
                                     </div>
                                 </div>
                                 <div
@@ -382,7 +382,7 @@
                             </button>
                         @empty
                             <div class="col-span-full flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-gray-200 py-16 dark:border-gray-700">
-                                <x-heroicon-o-photo class="mx-auto h-14 w-14 text-gray-300 dark:text-gray-600" />
+                                <x-filament::icon icon="heroicon-o-photo" class="mx-auto h-14 w-14 text-gray-300 dark:text-gray-600" />
                                 <p class="mt-3 text-sm font-medium text-gray-500 dark:text-gray-400">
                                     {{ __('mksine::media_picker.no_media_found') }}
                                 </p>
@@ -451,13 +451,13 @@
                                 </template>
                                 <template x-if="detail && detail.is_audio">
                                     <div class="space-y-3 bg-gradient-to-br from-info-50 to-primary-100 p-4 dark:from-info-950 dark:to-primary-950">
-                                        <x-heroicon-o-musical-note class="mx-auto h-10 w-10 text-info-500 dark:text-info-400" />
+                                        <x-filament::icon icon="heroicon-o-musical-note" class="mx-auto h-10 w-10 text-info-500 dark:text-info-400" />
                                         <audio :src="detail.url" class="w-full" controls preload="metadata"></audio>
                                     </div>
                                 </template>
                                 <template x-if="detail && ! detail.is_image && ! detail.is_video && ! detail.is_audio">
                                     <div class="flex aspect-video items-center justify-center bg-gray-100 dark:bg-gray-800">
-                                        <x-heroicon-o-document class="h-14 w-14 text-gray-400 dark:text-gray-500" />
+                                        <x-filament::icon icon="heroicon-o-document" class="h-14 w-14 text-gray-400 dark:text-gray-500" />
                                     </div>
                                 </template>
                             </div>
@@ -517,7 +517,7 @@
                             x-cloak
                             class="inline-flex items-center gap-2 rounded-lg bg-primary-100 px-3 py-1.5 text-sm font-medium text-primary-700 dark:bg-primary-500/20 dark:text-primary-400"
                         >
-                            <x-heroicon-s-check-circle class="h-4 w-4" />
+                            <x-filament::icon icon="heroicon-s-check-circle" class="h-4 w-4" />
                             <span x-text="itemsSelectedLabel()"></span>
                         </span>
                     </div>
