@@ -16,7 +16,7 @@ class TranslationFileManager
     private string $langPath;
 
     /** Locale code: 2-5 letters, optional _suffix (e.g. en, en_US, pt_BR). */
-    private const LOCALE_REGEX = '/^[a-z]{2}(_[A-Za-z0-9]+)?$/';
+    private const LOCALE_REGEX = '/^[a-z]{2}(_[A-Za-z0-9]+)?$/D';
 
     public function __construct(?string $langPath = null)
     {
@@ -314,7 +314,6 @@ class TranslationFileManager
     /**
      * Turn Filament KeyValue / Livewire state into a flat map for Arr::undot().
      *
-     * @param  mixed  $state
      * @return array<string, string>
      */
     public function normalizeKeyValueStateToFlatMap(mixed $state): array

@@ -6,11 +6,12 @@ namespace Miran\Mksine\Core\Translation;
 
 use Illuminate\Support\Facades\File;
 use InvalidArgumentException;
-use RuntimeException;
-use Miran\Mksine\Core\Plugins\PluginManifest;
 use Miran\Mksine\Core\Plugins\PluginManager;
+use Miran\Mksine\Core\Plugins\PluginManifest;
 use Miran\Mksine\Core\Theme\ThemeData;
 use Miran\Mksine\Core\Theme\ThemeManager;
+use Miran\Mksine\Support\FilesystemPath;
+use RuntimeException;
 
 /**
  * Aggregates translation files for the Languages admin page: application lang/,
@@ -167,16 +168,25 @@ final class AdminTranslationManager
             return $this->files->getTranslations($locale, $fileKey);
         }
 
-        $path = $this->resolvePluginOrThemeReadPath($locale, $source, $fileKey);
-        if ($path === null) {
+        if (! $this->files->isValidLocaleCode($locale)) {
             return [];
         }
 
-        return $this->files->readPhpTranslationFile($path);
+        foreach ($this->extensionLangRoots($source) ?? [] as $root) {
+            $path = $root !== null ? $this->containedFilePath($root, $locale, $fileKey) : null;
+            if ($path !== null && File::isFile($path)) {
+                return $this->files->readPhpTranslationFile($path);
+            }
+        }
+
+        return [];
     }
 
     /**
      * @param  array<string, string>  $translations
+     *
+     * @throws InvalidArgumentException When the locale, source or file does not resolve inside the source's lang directories
+     * @throws RuntimeException When the published copy cannot be written
      */
     public function setTranslations(string $locale, string $source, string $fileKey, array $translations): void
     {
@@ -188,48 +198,23 @@ final class AdminTranslationManager
             return;
         }
 
-        $writePath = $this->resolvePluginOrThemeWritePath($locale, $source, $fileKey);
-        if ($writePath === null) {
+        $roots = $this->files->isValidLocaleCode($locale) ? $this->extensionLangRoots($source) : null;
+        $writePath = isset($roots['source']) ? $this->containedFilePath($roots['source'], $locale, $fileKey) : null;
+        $publishedPath = $roots !== null ? $this->containedFilePath($roots['published'], $locale, $fileKey) : null;
+
+        if ($writePath === null || $publishedPath === null) {
             throw new InvalidArgumentException(__('mksine::languages.cannot_resolve_translation_path'));
         }
 
         $this->files->writePhpTranslationFile($writePath, $translations);
 
-        if (str_starts_with($source, self::PLUGIN_PREFIX)) {
-            $pluginId = substr($source, strlen(self::PLUGIN_PREFIX));
-            if (! $this->copyPluginTranslationFileToVendor($pluginId, $locale, $fileKey, $writePath)) {
-                throw new RuntimeException(__('mksine::languages.plugin_publish_failed', ['plugin' => $pluginId]));
-            }
-        } elseif (str_starts_with($source, self::THEME_PREFIX)) {
-            $identifier = substr($source, strlen(self::THEME_PREFIX));
-            if (! $this->copyThemeTranslationFileToVendor($identifier, $locale, $fileKey, $writePath)) {
-                throw new RuntimeException(__('mksine::languages.theme_publish_failed', ['theme' => $identifier]));
-            }
+        File::ensureDirectoryExists(dirname($publishedPath));
+
+        if (! File::copy($writePath, $publishedPath)) {
+            throw new RuntimeException(str_starts_with($source, self::PLUGIN_PREFIX)
+                ? __('mksine::languages.plugin_publish_failed', ['plugin' => substr($source, strlen(self::PLUGIN_PREFIX))])
+                : __('mksine::languages.theme_publish_failed', ['theme' => substr($source, strlen(self::THEME_PREFIX))]));
         }
-    }
-
-    private function copyPluginTranslationFileToVendor(string $pluginId, string $locale, string $fileKey, string $sourceAbsolutePath): bool
-    {
-        if (! function_exists('lang_path') || ! File::isFile($sourceAbsolutePath)) {
-            return false;
-        }
-
-        $destination = lang_path('vendor/' . $pluginId . '/' . $locale . '/' . $fileKey . '.php');
-        File::ensureDirectoryExists(dirname($destination));
-
-        return File::copy($sourceAbsolutePath, $destination);
-    }
-
-    private function copyThemeTranslationFileToVendor(string $identifier, string $locale, string $fileKey, string $sourceAbsolutePath): bool
-    {
-        if (! function_exists('lang_path') || ! File::isFile($sourceAbsolutePath)) {
-            return false;
-        }
-
-        $destination = lang_path('vendor/theme-' . $identifier . '/' . $locale . '/' . $fileKey . '.php');
-        File::ensureDirectoryExists(dirname($destination));
-
-        return File::copy($sourceAbsolutePath, $destination);
     }
 
     public function isAllowedSource(string $source): bool
@@ -316,84 +301,57 @@ final class AdminTranslationManager
         return [$srcLocale, $published];
     }
 
-    private function resolvePluginOrThemeReadPath(string $locale, string $source, string $fileKey): ?string
+    /**
+     * Lang directories of an installed plugin or theme, in read order; null when the source is unknown.
+     *
+     * @return array{source: ?string, published: string}|null
+     */
+    private function extensionLangRoots(string $source): ?array
     {
+        if (! $this->isAllowedSource($source)) {
+            return null;
+        }
+
         if (str_starts_with($source, self::PLUGIN_PREFIX)) {
             $pluginId = substr($source, strlen(self::PLUGIN_PREFIX));
-            $this->pluginManager->initialize();
-            $manifest = $this->pluginManager->getManifest($pluginId);
-            if (! $manifest) {
-                return null;
-            }
-            $src = $manifest->translationsPath();
-            $srcFile = $src ? $src . DIRECTORY_SEPARATOR . $locale . DIRECTORY_SEPARATOR . $fileKey . '.php' : null;
-            $publishedFile = lang_path('vendor/' . $pluginId . DIRECTORY_SEPARATOR . $locale . DIRECTORY_SEPARATOR . $fileKey . '.php');
 
-            if ($srcFile && File::isFile($srcFile)) {
-                return $srcFile;
-            }
-            if (File::isFile($publishedFile)) {
-                return $publishedFile;
-            }
-
-            return $srcFile;
+            return [
+                'source' => $this->pluginManager->getManifest($pluginId)?->translationsPath(),
+                'published' => lang_path('vendor/' . $pluginId),
+            ];
         }
 
         if (str_starts_with($source, self::THEME_PREFIX)) {
             $identifier = substr($source, strlen(self::THEME_PREFIX));
             $theme = $this->themeManager->get($identifier);
-            if (! $theme) {
-                return null;
-            }
-            $src = $this->themeManager->getThemeTranslationsPath($theme);
-            $srcFile = $src ? $src . DIRECTORY_SEPARATOR . $locale . DIRECTORY_SEPARATOR . $fileKey . '.php' : null;
-            $publishedFile = lang_path('vendor/theme-' . $identifier . DIRECTORY_SEPARATOR . $locale . DIRECTORY_SEPARATOR . $fileKey . '.php');
 
-            if ($srcFile && File::isFile($srcFile)) {
-                return $srcFile;
-            }
-            if (File::isFile($publishedFile)) {
-                return $publishedFile;
-            }
-
-            return $srcFile;
+            return [
+                'source' => $theme ? $this->themeManager->getThemeTranslationsPath($theme) : null,
+                'published' => lang_path('vendor/theme-' . $identifier),
+            ];
         }
 
         return null;
     }
 
-    private function resolvePluginOrThemeWritePath(string $locale, string $source, string $fileKey): ?string
+    /**
+     * Path of a translation file under a lang directory, or null when an existing part of it
+     * (the file or its locale directory) is a symlink that leads outside that directory.
+     *
+     * Files that do not exist yet are allowed, so only the parts already on disk are resolved.
+     */
+    private function containedFilePath(string $root, string $locale, string $fileKey): ?string
     {
-        if (str_starts_with($source, self::PLUGIN_PREFIX)) {
-            $pluginId = substr($source, strlen(self::PLUGIN_PREFIX));
-            $this->pluginManager->initialize();
-            $manifest = $this->pluginManager->getManifest($pluginId);
-            if (! $manifest) {
-                return null;
-            }
-            $src = $manifest->translationsPath();
-            if (! $src) {
-                return null;
-            }
+        $directory = $root . DIRECTORY_SEPARATOR . $locale;
+        $path = $directory . DIRECTORY_SEPARATOR . $fileKey . '.php';
 
-            return $src . DIRECTORY_SEPARATOR . $locale . DIRECTORY_SEPARATOR . $fileKey . '.php';
+        foreach ([$directory, $path] as $candidate) {
+            if ((is_link($candidate) || file_exists($candidate)) && ! FilesystemPath::isWithin($root, $candidate)) {
+                return null;
+            }
         }
 
-        if (str_starts_with($source, self::THEME_PREFIX)) {
-            $identifier = substr($source, strlen(self::THEME_PREFIX));
-            $theme = $this->themeManager->get($identifier);
-            if (! $theme) {
-                return null;
-            }
-            $src = $this->themeManager->getThemeTranslationsPath($theme);
-            if (! $src) {
-                return null;
-            }
-
-            return $src . DIRECTORY_SEPARATOR . $locale . DIRECTORY_SEPARATOR . $fileKey . '.php';
-        }
-
-        return null;
+        return $path;
     }
 
     private function assertValidFileKey(string $fileKey): void
